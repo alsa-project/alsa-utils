@@ -74,6 +74,17 @@
 #define CONFIG_SUPPORT_CHMAP	1
 #endif
 
+/* fallback definitions for older alsa-lib */
+#ifndef SND_PCM_LIMIT_RATE_MIN
+#define SND_PCM_LIMIT_RATE_MIN 4000
+#endif
+#ifndef SND_PCM_LIMIT_RATE_MAX
+#define SND_PCM_LIMIT_RATE_MAX 768000
+#endif
+#ifndef SND_PCM_LIMIT_CHANNELS_MAX
+#define SND_PCM_LIMIT_CHANNELS_MAX 1024
+#endif
+
 enum {
   TEST_PINK_NOISE = 1,
   TEST_SINE,
@@ -1123,13 +1134,13 @@ int main(int argc, char *argv[]) {
       break;
     case 'r':
       rate = atoi(optarg);
-      rate = rate < 4000 ? 4000 : rate;
-      rate = rate > 768000 ? 768000 : rate;
+      rate = rate < SND_PCM_LIMIT_RATE_MIN ? SND_PCM_LIMIT_RATE_MIN : rate;
+      rate = rate > SND_PCM_LIMIT_RATE_MAX ? SND_PCM_LIMIT_RATE_MAX : rate;
       break;
     case 'c':
       channels = atoi(optarg);
       channels = channels < 1 ? 1 : channels;
-      channels = channels > 1024 ? 1024 : channels;
+      channels = channels > SND_PCM_LIMIT_CHANNELS_MAX ? SND_PCM_LIMIT_CHANNELS_MAX : channels;
       break;
     case 'f':
       freq = atof(optarg);

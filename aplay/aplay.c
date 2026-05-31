@@ -59,6 +59,14 @@
 
 #define ABS(a)  (a) < 0 ? -(a) : (a)
 
+/* fallback definitions for older alsa-lib */
+#ifndef SND_PCM_LIMIT_RATE_MIN
+#define SND_PCM_LIMIT_RATE_MIN 4000
+#endif
+#ifndef SND_PCM_LIMIT_RATE_MAX
+#define SND_PCM_LIMIT_RATE_MAX 768000
+#endif
+
 #ifdef SND_CHMAP_API_VERSION
 #define CONFIG_SUPPORT_CHMAP	1
 #endif
@@ -660,7 +668,7 @@ int main(int argc, char *argv[])
 			if (tmp < 1000)
 				tmp *= 1000;
 			rhwparams.rate = tmp;
-			if (tmp < 2000 || tmp > 768000) {
+			if (tmp < SND_PCM_LIMIT_RATE_MIN || tmp > SND_PCM_LIMIT_RATE_MAX) {
 				error(_("bad speed value %i"), tmp);
 				return 1;
 			}
