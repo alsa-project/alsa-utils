@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stddef.h>
+#include <string.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>
@@ -84,6 +85,7 @@ void initfailed(int cardnumber, const char *reason, int exitcode)
 	int fp;
 	char *str;
 	char sexitcode[16];
+	int err = 0;
 
 	if (statefile == NULL)
 		return;
@@ -91,12 +93,19 @@ void initfailed(int cardnumber, const char *reason, int exitcode)
 		return;
 	sprintf(sexitcode, "%i", exitcode);
 	fp = open(statefile, O_WRONLY|O_CREAT|O_APPEND, 0644);
-	(void)write(fp, str, strlen(str));
-	(void)write(fp, ":", 1);
-	(void)write(fp, reason, strlen(reason));
-	(void)write(fp, ":", 1);
-	(void)write(fp, sexitcode, strlen(sexitcode));
-	(void)write(fp, "\n", 1);
+	if (fp < 0) {
+		error("unable to open state file %s: %s", statefile, strerror(errno));
+		free(str);
+		return;
+	}
+	err |= write(fp, str, strlen(str)) < 0;
+	err |= write(fp, ":", 1) < 0;
+	err |= write(fp, reason, strlen(reason)) < 0;
+	err |= write(fp, ":", 1) < 0;
+	err |= write(fp, sexitcode, strlen(sexitcode)) < 0;
+	err |= write(fp, "\n", 1) < 0;
+	if (err)
+		error("unable to write to state file %s: %s", statefile, strerror(errno));
 	close(fp);
 	free(str);
 }

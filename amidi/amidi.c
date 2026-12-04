@@ -738,8 +738,11 @@ int main(int argc, char *argv[])
 				continue;
 			read += length;
 
-			if (receive_file != -1)
-				write(receive_file, buf, length);
+			if (receive_file != -1 &&
+			    write(receive_file, buf, length) != length) {
+				error("cannot write to receive file: %s", strerror(errno));
+				break;
+			}
 			if (dump) {
 				for (i = 0; i < length; ++i)
 					print_byte(buf[i], &ts);
