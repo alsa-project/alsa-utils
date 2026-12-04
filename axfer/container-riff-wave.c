@@ -356,6 +356,9 @@ static int wave_parser_pre_process(struct container_context *cntr,
 	if (err < 0)
 		return err;
 
+	if (state->samples_per_frame == 0 || state->frames_per_second == 0)
+		return -EINVAL;
+
 	phys_width = 8 * state->average_bytes_per_second /
 		     state->samples_per_frame / state->frames_per_second;
 
