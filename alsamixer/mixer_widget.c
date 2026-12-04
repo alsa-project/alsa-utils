@@ -610,10 +610,10 @@ static void on_handle_key(int key)
 		/* fall through */
 	case CMD_MIXER_FOCUS_CONTROL:
 		focus_control_index = arg;
+		if (focus_control_index >= (int)controls_count)
+			focus_control_index = (int)controls_count - 1;
 		if (focus_control_index < 0)
 			focus_control_index = 0;
-		else if (focus_control_index >= (int)controls_count)
-			focus_control_index = controls_count - 1;
 		refocus_control();
 		break;
 	case CMD_MIXER_TOGGLE_MUTE:

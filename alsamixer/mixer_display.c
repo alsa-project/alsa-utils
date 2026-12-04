@@ -658,11 +658,13 @@ void display_controls(void)
 	int i;
 
 	if (first_visible_control_index > (int)controls_count - visible_controls)
-		first_visible_control_index = controls_count - visible_controls;
+		first_visible_control_index = (int)controls_count - visible_controls;
 	if (first_visible_control_index > focus_control_index)
 		first_visible_control_index = focus_control_index;
 	else if (first_visible_control_index < focus_control_index - visible_controls + 1 && visible_controls)
 		first_visible_control_index = focus_control_index - visible_controls + 1;
+	if (first_visible_control_index < 0)
+		first_visible_control_index = 0;
 
 	clear_controls_display();
 
