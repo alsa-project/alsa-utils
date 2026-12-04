@@ -161,7 +161,8 @@ static int check(struct bat *bat, struct analyze *a, int channel)
 	return err;
 }
 
-static void calc_magnitude(struct bat *bat, struct analyze *a, int N)
+static void calc_magnitude(struct bat *bat ATTRIBUTE_UNUSED,
+		struct analyze *a, int N)
 {
 	float r2, i2;
 	int i;
@@ -227,9 +228,9 @@ out1:
 	return err;
 }
 
-static int calculate_noise_one_period(struct bat *bat,
+static int calculate_noise_one_period(struct bat *bat ATTRIBUTE_UNUSED,
 		struct noise_analyzer *na, float *src,
-		int length, int channel)
+		int length, int channel ATTRIBUTE_UNUSED)
 {
 	int i, shift = 0;
 	float tmp, rms, gain, residual;
@@ -472,7 +473,7 @@ int analyze_capture(struct bat *bat)
 		goto exit2;
 
 	items = fread(bat->buf, bat->frame_size, bat->frames, bat->fp);
-	if (items != bat->frames) {
+	if (items != (size_t)bat->frames) {
 		err = -EIO;
 		goto exit2;
 	}
