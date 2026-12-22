@@ -23,7 +23,7 @@
  *
  * Main program by James Courtier-Dutton (including some source code fragments from the alsa project.)
  * Some cleanup from Daniel Caujolle-Bert <segfault@club-internet.fr>
- * Pink noise option added Nathan Hurst, 
+ * Pink noise option added Nathan Hurst,
  *   based on generator by Phil Burk (pink.c)
  * ST-2095 noise option added Rick Sayre,
  *   based on generator specified by SMPTE ST-2095:1-2015
@@ -675,7 +675,7 @@ static int xrun_recovery(snd_pcm_t *handle, int err) {
     if (err < 0)
       fprintf(stderr, _("Can't recovery from underrun, prepare failed: %s\n"), snd_strerror(err));
     return 0;
-  } 
+  }
   else if (err == -ESTRPIPE) {
 
     while ((err = snd_pcm_resume(handle)) == -EAGAIN)
@@ -760,7 +760,7 @@ static int check_wav_file(int channel, const char *name)
     fprintf(stderr, _("Invalid WAV file %s\n"), wav_file[channel]);
     goto error;
   }
-  
+
   if (header.hdr.magic != WAV_RIFF || header.hdr.type != WAV_WAVE) {
     fprintf(stderr, _("Not a WAV file: %s\n"), wav_file[channel]);
     goto error;
@@ -772,7 +772,7 @@ static int check_wav_file(int channel, const char *name)
   }
   if (header.body.channels != LE_SHORT(1)) {
     fprintf(stderr, _("%s is not a mono stream (%d channels)\n"),
-	    wav_file[channel], LE_SHORT(header.body.channels)); 
+	    wav_file[channel], LE_SHORT(header.body.channels));
     goto error;
   }
   if (header.body.rate != LE_INT(rate)) {
@@ -968,7 +968,7 @@ static int write_loop(snd_pcm_t *handle, int channel, int periods, uint8_t *fram
     }
     return err;
   }
-    
+
 
   if (periods <= 0)
     periods = 1;
@@ -1101,21 +1101,21 @@ int main(int argc, char *argv[]) {
 
   snd_pcm_hw_params_alloca(&hwparams);
   snd_pcm_sw_params_alloca(&swparams);
- 
+
   nloops = 0;
   morehelp = 0;
 
   printf("\nspeaker-test %s\n\n", SND_UTIL_VERSION_STR);
   while (1) {
     int c;
-    
+
     if ((c = getopt_long(argc, argv, "hD:r:c:f:F:b:p:P:t:l:s:w:W:d:XS:"
 #ifdef CONFIG_SUPPORT_CHMAP
 			 "m:"
 #endif
 			 , long_option, NULL)) < 0)
       break;
-    
+
     switch (c) {
     case 'h':
       morehelp++;
