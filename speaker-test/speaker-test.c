@@ -418,8 +418,9 @@ typedef struct {
 static void init_sine(sine_t *sine)
 {
   // symplectic integration for fast, stable harmonic oscillator
-  sine->a = 2.0*M_PI * freq / rate;
-  sine->c = 1.0;
+  double w = M_PI * freq / rate;
+  sine->a = 2.0*sin(w);
+  sine->c = cos(w);
   sine->s = 0.0;
 }
 
