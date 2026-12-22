@@ -410,18 +410,18 @@ static void do_generate(uint8_t *frames, int channel, int count,
  * Sine generator
  */
 typedef struct {
-  double a;
-  double s;
-  double c;
+  double coef;   /* oscillator coefficient 2*sin(pi*freq/rate) */
+  double sinv;   /* sine state (the output sample) */
+  double cosv;   /* cosine (quadrature) state */
 } sine_t;
 
 static void init_sine(sine_t *sine)
 {
   // symplectic integration for fast, stable harmonic oscillator
   double w = M_PI * freq / rate;
-  sine->a = 2.0*sin(w);
-  sine->c = cos(w);
-  sine->s = 0.0;
+  sine->coef = 2.0*sin(w);
+  sine->cosv = cos(w);
+  sine->sinv = 0.0;
 }
 
 static value_t generate_sine(void *arg)
@@ -429,13 +429,13 @@ static value_t generate_sine(void *arg)
   sine_t *sine = arg;
   value_t res;
 
-  res.f = sine->s * generator_scale;
+  res.f = sine->sinv * generator_scale;
   if (format != SND_PCM_FORMAT_FLOAT_LE)
     res.i = res.f * INT32_MAX;
 
   // update the oscillator
-  sine->c -= sine->a * sine->s;
-  sine->s += sine->a * sine->c;
+  sine->cosv -= sine->coef * sine->sinv;
+  sine->sinv += sine->coef * sine->cosv;
   return res;
 }
 
